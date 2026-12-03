@@ -1,0 +1,354 @@
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 3px 8px rgba(233, 30, 99, 0.25);
+  }
+  50% {
+    box-shadow: 0 5px 18px rgba(233, 30, 99, 0.55);
+  }
+  100% {
+    box-shadow: 0 3px 8px rgba(233, 30, 99, 0.25);
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #faf6f8;
+  color: #4a3b42;
+}
+
+.site-header {
+  background: linear-gradient(135deg, #fdf2f6 0%, #f7e3ed 100%);
+  color: #4a3b42;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid #e91e63;
+  box-shadow: 0 2px 10px rgba(233, 30, 99, 0.05);
+  transition: padding 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInDown 0.7s ease-out;
+}
+
+.site-header.scrolled {
+  padding: 10px 30px;
+  box-shadow: 0 6px 20px rgba(233, 30, 99, 0.15);
+}
+
+.logo-link img {
+  max-width: 75px;
+  height: auto;
+  display: block;
+  border-radius: 50%;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.logo-link img:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.nav-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-menu a {
+  position: relative;
+  text-decoration: none;
+  color: #5c4551;
+  font-size: 15px;
+  font-weight: 400;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: #e91e63;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: #e91e63;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.btn-login {
+  background-color: #e91e63;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 9px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.25s ease;
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.btn-login:hover {
+  background-color: #c2185b;
+  transform: translateY(-3px) scale(1.03);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #e91e63;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.15);
+}
+
+.main-content {
+  padding: 50px;
+  min-height: 800px;
+}
+
+.hero-section {
+  animation: fadeInUp 0.9s ease-out;
+}
+
+.main-content h1 {
+  font-weight: 500;
+  color: #2c1d24;
+}
+
+.site-footer {
+  background: linear-gradient(135deg, #fdf2f6 0%, #f7e3ed 100%);
+  color: #4a3b42;
+  padding: 50px 20px 30px 20px;
+  text-align: center;
+  margin-top: 80px;
+  border-top: 4px solid #e91e63;
+  box-shadow: 0 -5px 15px rgba(233, 30, 99, 0.05);
+}
+
+.footer-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.footer-brand h3 {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #d82b75;
+  letter-spacing: 1px;
+}
+
+.footer-brand p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  color: #7a636f;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-links a {
+  color: #5c4551;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #e91e63;
+  transform: translateY(-2px);
+}
+
+.footer-links a.whatsapp-link {
+  background-color: #25d366;
+  color: #ffffff;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+  box-shadow: 0 3px 8px rgba(37, 211, 102, 0.25);
+}
+
+.footer-links a.whatsapp-link:hover {
+  background-color: #1ebe5d;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-copy {
+  border-top: 1px solid rgba(216, 43, 117, 0.15);
+  width: 100%;
+  padding-top: 20px;
+}
+
+.footer-copy p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 300;
+  color: #8c7380;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(44, 29, 36, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-overlay.active {
+  display: flex;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.modal-box {
+  background-color: #ffffff;
+  max-width: 650px;
+  width: 100%;
+  border-radius: 16px;
+  padding: 30px;
+  position: relative;
+  border-top: 5px solid #e91e63;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #8c7380;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover {
+  color: #e91e63;
+  transform: scale(1.1);
+}
+
+.modal-box h2 {
+  margin: 0 0 15px 0;
+  color: #d82b75;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.modal-body {
+  overflow-y: auto;
+  padding-right: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4a3b42;
+  text-align: left;
+}
+
+.modal-body p {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #fdf2f6 0%, #f7e3ed 100%);
+    padding: 20px 0;
+    border-bottom: 3px solid #e91e63;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  }
+
+  .nav-menu.active {
+    display: block;
+    animation: fadeInDown 0.35s ease-out;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .btn-login {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
